@@ -54,8 +54,8 @@ FAQ = [
     {
         "keywords_es": ["precio", "precios", "costo", "cuanto", "cuánto", "vale", "cobra"],
         "keywords_en": ["price", "prices", "cost", "how much", "charge", "fee"],
-        "respuesta_es": f"Nuestros paquetes empiezan en $500 de setup. Basic $500, Standard $900, Professional $2,000. Escríbenos a {NEGOCIO_EMAIL} para más detalles.",
-        "respuesta_en": f"Our packages start at $500 setup. Basic $500, Standard $900, Professional $2,000. Email us at {NEGOCIO_EMAIL} for details.",
+        "respuesta_es": f"Cada plan se arma a la medida de tu negocio. Cuéntanos qué necesitas por WhatsApp al +{NEGOCIO_WHATSAPP} o en {NEGOCIO_EMAIL} y te preparamos una cotización personalizada, sin compromiso.",
+        "respuesta_en": f"Every plan is tailored to your business. Tell us what you need via WhatsApp at +{NEGOCIO_WHATSAPP} or at {NEGOCIO_EMAIL} and we'll put together a personalized quote, no strings attached.",
     },
     {
         "keywords_es": ["horario", "hora", "horas", "cuando", "cuándo", "disponible", "atienden"],

@@ -331,52 +331,25 @@
     .step-desc  { font-size: 14px; color: rgba(255,255,255,.52); line-height: 1.65; }
 
     /* ══════════════════════════════════════════════
-       PRICING
+       QUOTE CTA
     ══════════════════════════════════════════════ */
-    .price-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; align-items: start; }
-    .price-card {
-      background: var(--card); border: 1.5px solid var(--border);
-      border-radius: var(--r-lg); padding: 32px 28px; position: relative;
-      transition: transform .25s, box-shadow .25s;
+    #cotizacion { background: var(--card); border-top: 1px solid var(--border); }
+    #cotizacion .sec-h2, #cotizacion .sec-tag { text-align: center; }
+    #cotizacion .sec-sub { text-align: center; margin-left: auto; margin-right: auto; }
+    .quote-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--purple); color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px; font-weight: 700;
+      padding: 18px 40px; border-radius: 14px;
+      text-decoration: none; margin-top: 8px;
+      box-shadow: 0 10px 30px rgba(91,91,246,.28);
+      transition: transform .15s, box-shadow .2s, background .2s;
     }
-    .price-card:hover { transform: translateY(-4px); box-shadow: 0 20px 56px rgba(0,0,0,.09); }
-    .price-card.pop  { background: var(--dark); border-color: var(--dark); color: #fff; }
-    .price-card.pop:hover { box-shadow: 0 20px 56px rgba(0,0,0,.28); }
-    .pop-badge {
-      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-      background: var(--purple); color: #fff; font-size: 11px; font-weight: 700;
-      padding: 3px 14px; border-radius: 20px; letter-spacing: .05em; white-space: nowrap;
+    .quote-btn:hover {
+      background: var(--purple-h); transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgba(91,91,246,.36);
     }
-    .price-plan {
-      font-size: 12.5px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: .08em; color: var(--gray); margin-bottom: 12px;
-    }
-    .price-card.pop .price-plan { color: rgba(255,255,255,.5); }
-    .price-amt {
-      font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700;
-      letter-spacing: -.03em; line-height: 1; margin-bottom: 4px;
-    }
-    .price-card.pop .price-amt { color: #fff; }
-    .price-per { font-size: 13px; color: var(--gray); margin-bottom: 24px; }
-    .price-card.pop .price-per { color: rgba(255,255,255,.5); }
-    .price-div { height: 1px; background: var(--border); margin-bottom: 24px; }
-    .price-card.pop .price-div { background: rgba(255,255,255,.12); }
-    .price-feats { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
-    .price-feats li { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; color: var(--gray); }
-    .price-card.pop .price-feats li { color: rgba(255,255,255,.72); }
-    .price-feats li::before { content: '✓'; color: var(--purple); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
-    .price-btn, a.price-btn {
-      display: block; width: 100%; padding: 13px; border: 1.5px solid var(--border);
-      border-radius: 12px; background: transparent; color: var(--dark);
-      font-size: 14px; font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif;
-      cursor: pointer; transition: all .2s; text-align: center; text-decoration: none;
-      box-sizing: border-box;
-    }
-    .price-btn:hover { border-color: var(--dark); }
-    .price-btn.filled { background: var(--purple); border-color: var(--purple); color: #fff; }
-    .price-btn.filled:hover { background: var(--purple-h); border-color: var(--purple-h); }
-    .price-btn.gradient { background: linear-gradient(135deg,#F97316,#22C55E); border-color: transparent; color: #fff; }
-    .price-btn.gradient:hover { opacity: .9; transform: translateY(-1px); }
 
     /* ══════════════════════════════════════════════
        TESTIMONIALS
@@ -884,52 +857,64 @@
       <div class="srv-card fade-up">
         <div class="srv-ico">🤖</div>
         <div class="srv-name">
-          <span data-lang="es">Chatbot con IA</span>
-          <span data-lang="en">AI Chatbot</span>
+          <span data-lang="es">Chatbot bilingüe con IA</span>
+          <span data-lang="en">Bilingual AI Chatbot</span>
         </div>
         <div class="srv-desc">
-          <span data-lang="es">Responde preguntas y agenda citas por WhatsApp y tu web, día y noche.</span>
-          <span data-lang="en">Answers questions and schedules appointments via WhatsApp and your website, day and night.</span>
+          <span data-lang="es">Responde preguntas, horarios y servicios en español e inglés, día y noche.</span>
+          <span data-lang="en">Answers questions, hours, and services in Spanish and English, day and night.</span>
         </div>
       </div>
 
       <div class="srv-card fade-up d1">
-        <div class="srv-ico">📅</div>
+        <div class="srv-ico">📲</div>
         <div class="srv-name">
-          <span data-lang="es">Reservas online</span>
-          <span data-lang="en">Online Bookings</span>
+          <span data-lang="es">Reservas automáticas por WhatsApp y SMS</span>
+          <span data-lang="en">Automatic Bookings via WhatsApp &amp; SMS</span>
         </div>
         <div class="srv-desc">
-          <span data-lang="es">Tus clientes reservan solos desde el celular, sin llamadas ni mensajes manuales.</span>
-          <span data-lang="en">Your clients book on their own from their phone, no calls or manual messages needed.</span>
+          <span data-lang="es">Tus clientes reservan solos por WhatsApp, SMS o tu web, sin llamadas ni mensajes manuales.</span>
+          <span data-lang="en">Your clients book on their own via WhatsApp, SMS, or your website — no calls or manual messages.</span>
         </div>
       </div>
 
       <div class="srv-card fade-up d2">
-        <div class="srv-ico">📲</div>
+        <div class="srv-ico">⏰</div>
         <div class="srv-name">
-          <span data-lang="es">Recordatorios SMS</span>
-          <span data-lang="en">SMS Reminders</span>
+          <span data-lang="es">Recordatorios automáticos</span>
+          <span data-lang="en">Automatic Reminders</span>
         </div>
         <div class="srv-desc">
-          <span data-lang="es">Reducen ausencias hasta un 40%. Se envían automáticamente antes de cada cita.</span>
+          <span data-lang="es">Reducen ausencias hasta un 40%. Se envían solos antes de cada cita.</span>
           <span data-lang="en">Reduce no-shows by up to 40%. Sent automatically before each appointment.</span>
         </div>
       </div>
 
       <div class="srv-card fade-up d3">
-        <div class="srv-ico">💳</div>
+        <div class="srv-ico">📊</div>
         <div class="srv-name">
-          <span data-lang="es">Cobros automáticos</span>
-          <span data-lang="en">Automatic Payments</span>
+          <span data-lang="es">Panel de administración</span>
+          <span data-lang="en">Admin Dashboard</span>
         </div>
         <div class="srv-desc">
-          <span data-lang="es">Pagos con Stripe sin perseguir a nadie. Depósitos y cobros en piloto automático.</span>
-          <span data-lang="en">Stripe payments without chasing anyone. Deposits and charges on autopilot.</span>
+          <span data-lang="es">Ve todas tus reservaciones, clientes y reportes en un solo lugar, desde cualquier dispositivo.</span>
+          <span data-lang="en">See every booking, client, and report in one place, from any device.</span>
         </div>
       </div>
 
       <div class="srv-card fade-up d4">
+        <div class="srv-ico">💳</div>
+        <div class="srv-name">
+          <span data-lang="es">Pagos integrados</span>
+          <span data-lang="en">Integrated Payments</span>
+        </div>
+        <div class="srv-desc">
+          <span data-lang="es">Cobra depósitos y pagos con Stripe sin perseguir a nadie, en piloto automático.</span>
+          <span data-lang="en">Collect deposits and payments with Stripe on autopilot, without chasing anyone.</span>
+        </div>
+      </div>
+
+      <div class="srv-card fade-up d5">
         <div class="srv-ico">⭐</div>
         <div class="srv-name">
           <span data-lang="es">Reseñas de Google</span>
@@ -939,22 +924,6 @@
           <span data-lang="es">Pedimos reseñas automáticamente a los clientes felices y mejoramos tu reputación online.</span>
           <span data-lang="en">We automatically request reviews from happy clients and boost your online reputation.</span>
         </div>
-      </div>
-
-      <div class="srv-card dark fade-up d5">
-        <div class="srv-ico">🚀</div>
-        <div class="srv-name">
-          <span data-lang="es">¿Listo para dejar de perder clientes?</span>
-          <span data-lang="en">Ready to stop losing clients?</span>
-        </div>
-        <div class="srv-desc">
-          <span data-lang="es">Configura tu sistema en 5 minutos. Sin tarjeta de crédito.</span>
-          <span data-lang="en">Set up your system in 5 minutes. No credit card required.</span>
-        </div>
-        <a href="#reservar" class="srv-link">
-          <span data-lang="es">Empezar ahora →</span>
-          <span data-lang="en">Start now →</span>
-        </a>
       </div>
     </div>
   </div>
@@ -1005,209 +974,28 @@
 </section>
 
 <!-- ════════════════════════════════════════════════
-     PRICING
+     COTIZACIÓN CTA
 ════════════════════════════════════════════════ -->
-<section id="precios">
-  <div class="sw" style="padding-top:88px;padding-bottom:88px">
+<section id="cotizacion">
+  <div class="sw" style="padding-top:88px;padding-bottom:88px;text-align:center">
     <p class="sec-tag fade-up" style="text-align:center">
-      <span data-lang="es">Precios</span>
-      <span data-lang="en">Pricing</span>
+      <span data-lang="es">Cotización</span>
+      <span data-lang="en">Get a quote</span>
     </p>
     <h2 class="sec-h2 fade-up d1" style="text-align:center">
-      <span data-lang="es">Planes simples, sin sorpresas</span>
-      <span data-lang="en">Simple plans, no surprises</span>
+      <span data-lang="es">Un plan a la medida de tu negocio</span>
+      <span data-lang="en">A plan tailored to your business</span>
     </h2>
     <p class="sec-sub fade-up d2" style="text-align:center;margin-left:auto;margin-right:auto">
-      <span data-lang="es">Empieza en el plan que necesitas y escala cuando quieras.</span>
-      <span data-lang="en">Start with the plan you need and scale whenever you want.</span>
+      <span data-lang="es">Cuéntanos qué necesita tu negocio y te preparamos una propuesta personalizada, sin compromiso.</span>
+      <span data-lang="en">Tell us what your business needs and we'll put together a personalized proposal, no strings attached.</span>
     </p>
-
-    <div class="price-grid">
-      <!-- Inicio -->
-      <div class="price-card fade-up">
-        <div class="price-plan" data-lang="es">Inicio</div>
-        <div class="price-plan" data-lang="en">Starter</div>
-        <div class="price-amt">$149</div>
-        <div class="price-per" data-lang="es">/mes · sin contratos</div>
-        <div class="price-per" data-lang="en">/mo · no contracts</div>
-        <div class="price-div"></div>
-        <ul class="price-feats">
-          <li data-lang="es">Chatbot con IA</li>
-          <li data-lang="en">AI Chatbot</li>
-          <li data-lang="es">Reservas online</li>
-          <li data-lang="en">Online bookings</li>
-          <li data-lang="es">Recordatorios SMS</li>
-          <li data-lang="en">SMS reminders</li>
-          <li data-lang="es">Soporte en español</li>
-          <li data-lang="en">Spanish support</li>
-        </ul>
-        <a class="price-btn" href="/pagar?paquete=basic">
-          <span data-lang="es">Empezar</span>
-          <span data-lang="en">Get started</span>
-        </a>
-      </div>
-
-      <!-- Crecimiento (Popular) -->
-      <div class="price-card pop fade-up d1">
-        <span class="pop-badge">POPULAR</span>
-        <div class="price-plan" data-lang="es">Crecimiento</div>
-        <div class="price-plan" data-lang="en">Growth</div>
-        <div class="price-amt">$299</div>
-        <div class="price-per" data-lang="es">/mes · sin contratos</div>
-        <div class="price-per" data-lang="en">/mo · no contracts</div>
-        <div class="price-div"></div>
-        <ul class="price-feats">
-          <li data-lang="es">Todo del plan Inicio</li>
-          <li data-lang="en">Everything in Starter</li>
-          <li data-lang="es">Cobros con Stripe</li>
-          <li data-lang="en">Stripe payments</li>
-          <li data-lang="es">Reseñas de Google</li>
-          <li data-lang="en">Google Reviews</li>
-          <li data-lang="es">Reportes mensuales</li>
-          <li data-lang="en">Monthly reports</li>
-          <li data-lang="es">Soporte prioritario</li>
-          <li data-lang="en">Priority support</li>
-        </ul>
-        <a class="price-btn filled" href="/pagar?paquete=standard">
-          <span data-lang="es">Empezar</span>
-          <span data-lang="en">Get started</span>
-        </a>
-      </div>
-
-      <!-- Pro -->
-      <div class="price-card fade-up d2">
-        <div class="price-plan">Pro</div>
-        <div class="price-amt">$549</div>
-        <div class="price-per" data-lang="es">/mes · sin contratos</div>
-        <div class="price-per" data-lang="en">/mo · no contracts</div>
-        <div class="price-div"></div>
-        <ul class="price-feats">
-          <li data-lang="es">Todo del plan Crecimiento</li>
-          <li data-lang="en">Everything in Growth</li>
-          <li data-lang="es">Múltiples sucursales</li>
-          <li data-lang="en">Multiple locations</li>
-          <li data-lang="es">Integraciones custom</li>
-          <li data-lang="en">Custom integrations</li>
-          <li data-lang="es">Manager dedicado</li>
-          <li data-lang="en">Dedicated manager</li>
-          <li data-lang="es">Onboarding en persona</li>
-          <li data-lang="en">In-person onboarding</li>
-        </ul>
-        <a class="price-btn" href="/pagar?paquete=professional">
-          <span data-lang="es">Contactar</span>
-          <span data-lang="en">Contact us</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════
-     PAY-PER-LEAD
-════════════════════════════════════════════════ -->
-<section id="ppl" style="background:var(--bg);border-top:1px solid var(--border)">
-  <div class="sw" style="padding-top:72px;padding-bottom:88px">
-    <p class="sec-tag fade-up" style="text-align:center">
-      <span data-lang="es">Pay-per-Lead</span>
-      <span data-lang="en">Pay-per-Lead</span>
-    </p>
-    <h2 class="sec-h2 fade-up d1" style="text-align:center">
-      <span data-lang="es">O paga solo por resultados</span>
-      <span data-lang="en">Or pay only for results</span>
-    </h2>
-    <p class="sec-sub fade-up d2" style="text-align:center;margin-left:auto;margin-right:auto">
-      <span data-lang="es">Sin mensualidad. Pagas únicamente por cada lead calificado que recibas.</span>
-      <span data-lang="en">No monthly fee. Pay only for each qualified lead you receive.</span>
-    </p>
-
-    <div class="price-grid">
-
-      <!-- Basic Lead -->
-      <div class="price-card fade-up">
-        <div class="price-plan" data-lang="es">🌱 Basic Lead</div>
-        <div class="price-plan" data-lang="en">🌱 Basic Lead</div>
-        <div class="price-amt">$0</div>
-        <div class="price-per" data-lang="es">setup + $7/reserva</div>
-        <div class="price-per" data-lang="en">setup + $7/booking</div>
-        <div class="price-div"></div>
-        <ul class="price-feats">
-          <li data-lang="es">Sin costo inicial — empieza hoy</li>
-          <li data-lang="en">No upfront cost — start today</li>
-          <li data-lang="es">Sistema de reservas online</li>
-          <li data-lang="en">Online booking system</li>
-          <li data-lang="es">Panel del dueño incluido</li>
-          <li data-lang="en">Owner dashboard included</li>
-          <li data-lang="es">Confirmaciones por email</li>
-          <li data-lang="en">Email confirmations</li>
-          <li data-lang="es">Chatbot básico incluido</li>
-          <li data-lang="en">Basic chatbot included</li>
-          <li data-lang="es">Sin contrato mensual</li>
-          <li data-lang="en">No monthly contract</li>
-        </ul>
-        <a class="price-btn" href="/pagar?paquete=basic-lead">
-          <span data-lang="es">Empezar gratis →</span>
-          <span data-lang="en">Start free →</span>
-        </a>
-      </div>
-
-      <!-- Standard Lead (Popular) -->
-      <div class="price-card pop fade-up d1">
-        <span class="pop-badge">MÁS POPULAR</span>
-        <div class="price-plan" data-lang="es">📈 Standard Lead</div>
-        <div class="price-plan" data-lang="en">📈 Standard Lead</div>
-        <div class="price-amt">$300</div>
-        <div class="price-per" data-lang="es">setup único + $10/reserva</div>
-        <div class="price-per" data-lang="en">one-time setup + $10/booking</div>
-        <div class="price-div"></div>
-        <ul class="price-feats">
-          <li data-lang="es">Todo del Basic Lead</li>
-          <li data-lang="en">Everything in Basic Lead</li>
-          <li data-lang="es">Notificaciones por WhatsApp</li>
-          <li data-lang="en">WhatsApp notifications</li>
-          <li data-lang="es">Chatbot bilingüe con IA (ES/EN)</li>
-          <li data-lang="en">Bilingual AI chatbot (ES/EN)</li>
-          <li data-lang="es">Recordatorios automáticos al cliente</li>
-          <li data-lang="en">Automatic client reminders</li>
-          <li data-lang="es">Reportes de reservaciones</li>
-          <li data-lang="en">Booking reports</li>
-          <li data-lang="es">Soporte prioritario</li>
-          <li data-lang="en">Priority support</li>
-        </ul>
-        <a class="price-btn gradient" href="/pagar?paquete=standard-lead">
-          <span data-lang="es">Empezar ahora →</span>
-          <span data-lang="en">Get started →</span>
-        </a>
-      </div>
-
-      <!-- Professional Lead -->
-      <div class="price-card fade-up d2">
-        <div class="price-plan" data-lang="es">🏅 Professional Lead</div>
-        <div class="price-plan" data-lang="en">🏅 Professional Lead</div>
-        <div class="price-amt">$500</div>
-        <div class="price-per" data-lang="es">setup único + $14/reserva</div>
-        <div class="price-per" data-lang="en">one-time setup + $14/booking</div>
-        <div class="price-div"></div>
-        <ul class="price-feats">
-          <li data-lang="es">Todo del Standard Lead</li>
-          <li data-lang="en">Everything in Standard Lead</li>
-          <li data-lang="es">Sitio web profesional incluido</li>
-          <li data-lang="en">Professional website included</li>
-          <li data-lang="es">Dominio personalizado incluido</li>
-          <li data-lang="en">Custom domain included</li>
-          <li data-lang="es">Pagos online con Stripe</li>
-          <li data-lang="en">Online payments via Stripe</li>
-          <li data-lang="es">Analytics y dashboard avanzado</li>
-          <li data-lang="en">Analytics &amp; advanced dashboard</li>
-          <li data-lang="es">Manager dedicado</li>
-          <li data-lang="en">Dedicated account manager</li>
-        </ul>
-        <a class="price-btn filled" href="/pagar?paquete=professional-lead">
-          <span data-lang="es">Empezar ahora →</span>
-          <span data-lang="en">Get started →</span>
-        </a>
-      </div>
-
-    </div>
+    <a href="https://wa.me/16892993994?text=Hola,%20quiero%20cotizar%20el%20servicio%20de%20Drivft"
+       target="_blank" rel="noopener" class="quote-btn fade-up d3">
+      <span>💬</span>
+      <span data-lang="es">Solicitar Cotización</span>
+      <span data-lang="en">Request a Quote</span>
+    </a>
   </div>
 </section>
 

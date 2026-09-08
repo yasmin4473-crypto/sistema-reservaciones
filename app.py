@@ -446,7 +446,10 @@ def _render_index():
         print("[render_index] ✅ Todos los markers reemplazados OK (v2)")
 
     html = _inyectar_meta_pixel(html)
-    html = _inyectar_oferta_lanzamiento(html)
+    # Nota: el banner de oferta de lanzamiento se retiró junto con la sección de
+    # precios de la landing pública (anclaba en <section id="precios">, que ya no
+    # existe, y mostraba un precio "$97/mes"). El helper _inyectar_oferta_lanzamiento()
+    # se conserva por si se reintroduce, pero ya no se aplica.
 
     response = make_response(html)
     response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
