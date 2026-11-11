@@ -437,13 +437,10 @@ def _render_index():
     for marcador, valor in reemplazos.items():
         html = html.replace(marcador, valor)
 
-    # Diagnóstico: detectar markers que quedaron sin reemplazar
-    import re as _re
-    sin_reemplazar = _re.findall(r'\{\{[A-Z_]+\}\}', html)
+    # Diagnóstico: solo se registra cuando algún marker quedó sin reemplazar
+    sin_reemplazar = re.findall(r'\{\{[A-Z_]+\}\}', html)
     if sin_reemplazar:
         print(f"[render_index] ⚠️  Markers sin reemplazar: {sin_reemplazar}")
-    else:
-        print("[render_index] ✅ Todos los markers reemplazados OK (v2)")
 
     html = _inyectar_meta_pixel(html)
     # Nota: el banner de oferta de lanzamiento se retiró junto con la sección de
@@ -566,6 +563,12 @@ def demo():
 @app.route("/")
 def inicio():
     return _render_index()
+
+
+# Healthcheck de Railway: responde sin leer ni renderizar index.html.
+@app.route("/health")
+def health():
+    return jsonify({"status": "ok"}), 200
 
 
 # ─── DEPÓSITO OPCIONAL (Stripe) ──────────────────────────
