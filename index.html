@@ -331,6 +331,60 @@
     .step-desc  { font-size: 14px; color: rgba(255,255,255,.52); line-height: 1.65; }
 
     /* ══════════════════════════════════════════════
+       PRICING
+    ══════════════════════════════════════════════ */
+    .price-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; align-items: start; }
+    .price-card {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: var(--r-lg); padding: 32px 28px; position: relative;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .price-card:hover { transform: translateY(-4px); box-shadow: 0 20px 56px rgba(0,0,0,.09); }
+    .price-card.pop  { background: var(--dark); border-color: var(--dark); color: #fff; }
+    .price-card.pop:hover { box-shadow: 0 20px 56px rgba(0,0,0,.28); }
+    .pop-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--purple); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 3px 14px; border-radius: 20px; letter-spacing: .05em; white-space: nowrap;
+    }
+    .price-plan {
+      font-size: 12.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; color: var(--gray); margin-bottom: 12px;
+    }
+    .price-card.pop .price-plan { color: rgba(255,255,255,.5); }
+    .price-amt {
+      font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700;
+      letter-spacing: -.03em; line-height: 1; margin-bottom: 4px;
+    }
+    .price-card.pop .price-amt { color: #fff; }
+    .price-per { font-size: 13px; color: var(--gray); margin-bottom: 24px; }
+    .price-card.pop .price-per { color: rgba(255,255,255,.5); }
+    .price-div { height: 1px; background: var(--border); margin-bottom: 24px; }
+    .price-card.pop .price-div { background: rgba(255,255,255,.12); }
+    .price-feats { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .price-feats li { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; color: var(--gray); }
+    .price-card.pop .price-feats li { color: rgba(255,255,255,.72); }
+    .price-feats li::before { content: '✓'; color: var(--purple); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .price-btn, a.price-btn {
+      display: block; width: 100%; padding: 13px; border: 1.5px solid var(--border);
+      border-radius: 12px; background: transparent; color: var(--dark);
+      font-size: 14px; font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer; transition: all .2s; text-align: center; text-decoration: none;
+      box-sizing: border-box;
+    }
+    .price-btn:hover { border-color: var(--dark); }
+    .price-btn.filled { background: var(--purple); border-color: var(--purple); color: #fff; }
+    .price-btn.filled:hover { background: var(--purple-h); border-color: var(--purple-h); }
+    .price-btn.gradient { background: linear-gradient(135deg,#F97316,#22C55E); border-color: transparent; color: #fff; }
+    .price-btn.gradient:hover { opacity: .9; transform: translateY(-1px); }
+    .badge-cs {
+      display: inline-block; font-size: 10px; font-weight: 600;
+      background: #e5e7eb; color: #6b7280;
+      padding: 2px 9px; border-radius: 20px; margin-left: 8px;
+      vertical-align: middle; letter-spacing: .3px; white-space: nowrap; line-height: 1.6;
+    }
+
+    /* ══════════════════════════════════════════════
        QUOTE CTA
     ══════════════════════════════════════════════ */
     #cotizacion { background: var(--card); border-top: 1px solid var(--border); }
@@ -968,6 +1022,155 @@
         <div class="step-title" data-lang="en">You receive more clients</div>
         <div class="step-desc" data-lang="es">El sistema trabaja solo, 24/7. Tú solo enfócate en dar el mejor servicio.</div>
         <div class="step-desc" data-lang="en">The system works on its own, 24/7. You just focus on delivering great service.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     PRICING
+════════════════════════════════════════════════ -->
+<section id="precios">
+  <div class="sw" style="padding-top:88px;padding-bottom:88px">
+    <p class="sec-tag fade-up" style="text-align:center">
+      <span data-lang="es">Precios</span>
+      <span data-lang="en">Pricing</span>
+    </p>
+    <h2 class="sec-h2 fade-up d1" style="text-align:center">
+      <span data-lang="es">Planes simples, sin sorpresas</span>
+      <span data-lang="en">Simple plans, no surprises</span>
+    </h2>
+    <p class="sec-sub fade-up d2" style="text-align:center;margin-left:auto;margin-right:auto">
+      <span data-lang="es">Precio fijo mensual. Sin cobros por reservación ni contratos anuales.</span>
+      <span data-lang="en">Flat monthly price. No per-booking fees, no annual contracts.</span>
+    </p>
+
+    <div class="price-grid">
+      <!-- Esencial -->
+      <div class="price-card fade-up">
+        <div class="price-plan">Esencial</div>
+        <div class="price-amt"><span data-lang="es">$79<span style="font-size:16px;font-weight:600;letter-spacing:0;opacity:.6">/mes</span></span><span data-lang="en">$79<span style="font-size:16px;font-weight:600;letter-spacing:0;opacity:.6">/mo</span></span></div>
+        <div class="price-per" data-lang="es">$199 setup único · sin contratos anuales</div>
+        <div class="price-per" data-lang="en">$199 one-time setup · no annual contracts</div>
+        <div class="price-div"></div>
+        <ul class="price-feats">
+          <li data-lang="es">Asistente de reservas por WhatsApp bilingüe (ES/EN)</li>
+          <li data-lang="en">Bilingual WhatsApp booking assistant (ES/EN)</li>
+          <li data-lang="es">Panel de control del dueño</li>
+          <li data-lang="en">Owner dashboard</li>
+          <li data-lang="es">Confirmaciones por email automáticas</li>
+          <li data-lang="en">Automatic email confirmations</li>
+          <li data-lang="es">Reporte mensual</li>
+          <li data-lang="en">Monthly report</li>
+          <li data-lang="es">Hasta 150 reservaciones al mes</li>
+          <li data-lang="en">Up to 150 bookings/month</li>
+        </ul>
+        <a class="price-btn" href="/pagar?paquete=esencial">
+          <span data-lang="es">Empezar</span>
+          <span data-lang="en">Get started</span>
+        </a>
+      </div>
+
+      <!-- Crecimiento (Popular) -->
+      <div class="price-card pop fade-up d1">
+        <span class="pop-badge"><span data-lang="es">MÁS POPULAR</span><span data-lang="en">MOST POPULAR</span></span>
+        <div class="price-plan">Crecimiento</div>
+        <div class="price-amt"><span data-lang="es">$149<span style="font-size:16px;font-weight:600;letter-spacing:0;opacity:.6">/mes</span></span><span data-lang="en">$149<span style="font-size:16px;font-weight:600;letter-spacing:0;opacity:.6">/mo</span></span></div>
+        <div class="price-per" data-lang="es">$199 setup único · sin contratos anuales</div>
+        <div class="price-per" data-lang="en">$199 one-time setup · no annual contracts</div>
+        <div class="price-div"></div>
+        <ul class="price-feats">
+          <li data-lang="es">Todo lo del plan Esencial</li>
+          <li data-lang="en">Everything in Esencial</li>
+          <li data-lang="es">Reservas y recordatorios por SMS (500 textos/mes)</li>
+          <li data-lang="en">SMS booking and reminders (500 texts/month)</li>
+          <li data-lang="es">Pagos online y depósitos con Stripe</li>
+          <li data-lang="en">Online payments and deposits with Stripe</li>
+          <li data-lang="es">Facturas en PDF</li>
+          <li data-lang="en">PDF invoices</li>
+          <li data-lang="es">Hasta 400 reservaciones al mes</li>
+          <li data-lang="en">Up to 400 bookings/month</li>
+        </ul>
+        <a class="price-btn filled" href="/pagar?paquete=crecimiento">
+          <span data-lang="es">Empezar</span>
+          <span data-lang="en">Get started</span>
+        </a>
+      </div>
+
+      <!-- Pro -->
+      <div class="price-card fade-up d2">
+        <div class="price-plan">Pro</div>
+        <div class="price-amt"><span data-lang="es">$249<span style="font-size:16px;font-weight:600;letter-spacing:0;opacity:.6">/mes</span></span><span data-lang="en">$249<span style="font-size:16px;font-weight:600;letter-spacing:0;opacity:.6">/mo</span></span></div>
+        <div class="price-per" data-lang="es">$199 setup único · sin contratos anuales</div>
+        <div class="price-per" data-lang="en">$199 one-time setup · no annual contracts</div>
+        <div class="price-div"></div>
+        <ul class="price-feats">
+          <li data-lang="es">Todo lo del plan Crecimiento</li>
+          <li data-lang="en">Everything in Crecimiento</li>
+          <li data-lang="es">1,500 textos al mes</li>
+          <li data-lang="en">1,500 texts/month</li>
+          <li data-lang="es">Múltiples calendarios de personal <span class="badge-cs">Coming Soon</span></li>
+          <li data-lang="en">Multiple staff calendars <span class="badge-cs">Coming Soon</span></li>
+          <li data-lang="es">Soporte prioritario</li>
+          <li data-lang="en">Priority support</li>
+          <li data-lang="es">Llamada de revisión cada 3 meses</li>
+          <li data-lang="en">Review call every 3 months</li>
+        </ul>
+        <a class="price-btn" href="/pagar?paquete=pro">
+          <span data-lang="es">Empezar</span>
+          <span data-lang="en">Get started</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     ADD-ONS / EXTRAS
+════════════════════════════════════════════════ -->
+<section id="addons" style="background:var(--card);border-top:1px solid var(--border)">
+  <div class="sw" style="padding-top:72px;padding-bottom:88px">
+    <p class="sec-tag fade-up" style="text-align:center">
+      <span data-lang="es">Add-ons</span>
+      <span data-lang="en">Add-ons</span>
+    </p>
+    <h2 class="sec-h2 fade-up d1" style="text-align:center">
+      <span data-lang="es">Agrega solo lo que necesitas</span>
+      <span data-lang="en">Add only what you need</span>
+    </h2>
+    <p class="sec-sub fade-up d2" style="text-align:center;margin-left:auto;margin-right:auto">
+      <span data-lang="es">Suma extras a cualquier plan cuando tu negocio los necesite.</span>
+      <span data-lang="en">Add extras to any plan whenever your business needs them.</span>
+    </p>
+
+    <div class="price-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="price-card fade-up">
+        <div class="price-plan" data-lang="es">+500 textos</div>
+        <div class="price-plan" data-lang="en">+500 texts</div>
+        <div class="price-amt"><span data-lang="es">$25<span style="font-size:16px;font-weight:600;letter-spacing:0;opacity:.6">/mes</span></span><span data-lang="en">$25<span style="font-size:16px;font-weight:600;letter-spacing:0;opacity:.6">/mo</span></span></div>
+        <div class="price-per" style="margin-bottom:0" data-lang="es">se suma a tu plan mensual</div>
+        <div class="price-per" style="margin-bottom:0" data-lang="en">added to your monthly plan</div>
+      </div>
+      <div class="price-card fade-up d1">
+        <div class="price-plan" data-lang="es">+1,500 textos</div>
+        <div class="price-plan" data-lang="en">+1,500 texts</div>
+        <div class="price-amt"><span data-lang="es">$59<span style="font-size:16px;font-weight:600;letter-spacing:0;opacity:.6">/mes</span></span><span data-lang="en">$59<span style="font-size:16px;font-weight:600;letter-spacing:0;opacity:.6">/mo</span></span></div>
+        <div class="price-per" style="margin-bottom:0" data-lang="es">se suma a tu plan mensual</div>
+        <div class="price-per" style="margin-bottom:0" data-lang="en">added to your monthly plan</div>
+      </div>
+      <div class="price-card fade-up d2">
+        <div class="price-plan" data-lang="es">Landing page con botón de reservas</div>
+        <div class="price-plan" data-lang="en">Landing page with booking button</div>
+        <div class="price-amt"><span data-lang="es">$299</span><span data-lang="en">$299</span></div>
+        <div class="price-per" style="margin-bottom:0" data-lang="es">pago único + $19/mes</div>
+        <div class="price-per" style="margin-bottom:0" data-lang="en">one-time + $19/mo</div>
+      </div>
+      <div class="price-card fade-up d3">
+        <div class="price-plan" data-lang="es">Sucursal o número extra</div>
+        <div class="price-plan" data-lang="en">Extra location or phone number</div>
+        <div class="price-amt"><span data-lang="es">$39<span style="font-size:16px;font-weight:600;letter-spacing:0;opacity:.6">/mes</span></span><span data-lang="en">$39<span style="font-size:16px;font-weight:600;letter-spacing:0;opacity:.6">/mo</span></span></div>
+        <div class="price-per" style="margin-bottom:0" data-lang="es">se suma a tu plan mensual</div>
+        <div class="price-per" style="margin-bottom:0" data-lang="en">added to your monthly plan</div>
       </div>
     </div>
   </div>

@@ -1966,7 +1966,7 @@ def pagar():
 
     <div class="pay-header">
         <a href="/" class="pay-logo">Drivft</a>
-        <a href="/landing#servicios" class="pay-back">← Cambiar plan</a>
+        <a href="/#precios" class="pay-back">← Cambiar plan</a>
     </div>
 
     <div class="pay-card">
