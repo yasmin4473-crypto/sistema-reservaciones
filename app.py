@@ -46,7 +46,18 @@ from email.mime.text import MIMEText
 from email.mime.base import MIMEBase
 from email import encoders
 
+# ─── PLANES: precio plano mensual (Esencial / Crecimiento / Pro) ───
+# Las claves viejas siguen funcionando: los links antiguos /pagar?paquete=basic|
+# standard|professional se resuelven a los planes nuevos. Las claves *-lead
+# (Pay per Lead) NO se tocan: siguen existiendo para clientes actuales.
+PLAN_ALIAS = {
+    "basic":        "esencial",
+    "standard":     "crecimiento",
+    "professional": "pro",
+}
+
 def generar_factura_pdf(nombre, email, paquete, monto, numero_factura):
+    paquete = PLAN_ALIAS.get(paquete, paquete)
     buffer = BytesIO()
     doc = SimpleDocTemplate(buffer, pagesize=letter)
     styles = getSampleStyleSheet()
@@ -92,11 +103,12 @@ def generar_factura_pdf(nombre, email, paquete, monto, numero_factura):
     story.append(Paragraph("Services / Servicios", ParagraphStyle('sub', fontSize=14, textColor=colors.HexColor('#5C3D8F'), spaceAfter=10)))
     
     precios = {
-        "basic": {"setup": 500, "mensual": 175, "desc": "Booking system + Dashboard + Email + Chatbot"},
-        "standard": {"setup": 900, "mensual": 275, "desc": "Basic + WhatsApp + SMS + Monthly Reports"},
-        "professional": {"setup": 2000, "mensual": 350, "desc": "Standard + Website + Google Reviews + Domain"},
+        "esencial": {"setup": 199, "mensual": 79, "desc": "WhatsApp booking assistant (ES/EN) + Dashboard + Email confirmations + Monthly report"},
+        "crecimiento": {"setup": 199, "mensual": 149, "desc": "Esencial + SMS booking & reminders + Stripe payments + PDF invoices"},
+        "pro": {"setup": 199, "mensual": 249, "desc": "Crecimiento + 1,500 texts + Priority support + Quarterly review call"},
     }
-    p = precios.get(paquete, precios["basic"])
+    # claves viejas (basic/standard/professional) ya se resolvieron arriba vía PLAN_ALIAS
+    p = precios.get(paquete, precios["esencial"])
 
     service_data = [
         ['Description', 'Amount'],
@@ -1495,7 +1507,7 @@ Business info:
 - Email: {NEGOCIO_EMAIL}
 - Services: {', '.join(SERVICIOS)}
 - Hours: Monday–Friday, 9am–6pm EST
-- Packages: Basic $500 setup + $175/mo | Standard $900 setup + $275/mo | Professional $2,000 setup + $350/mo
+- Plans: Esencial $79/mo | Crecimiento $149/mo | Pro $249/mo, plus a $199 one-time setup. Add-ons: extra texts, landing page, extra location.
 - Booking link: /demo
 
 Rules:
@@ -1643,16 +1655,20 @@ def api_reporte_mensual():
 # ─── PAGOS CON STRIPE ────────────────────────────────────
 @app.route("/pagar", methods=["GET"])
 def pagar():
-    paquete = request.args.get("paquete", "basic")
+    paquete = request.args.get("paquete", "esencial")
+    paquete = PLAN_ALIAS.get(paquete, paquete)   # links viejos: basic→esencial, standard→crecimiento, professional→pro
     precios = {
-        "basic":             {"setup": 50000,  "mensual": 17500, "nombre": "Basic Package"},
-        "standard":          {"setup": 90000,  "mensual": 27500, "nombre": "Standard Package"},
-        "professional":      {"setup": 200000, "mensual": 35000, "nombre": "Professional Package"},
+        "esencial":          {"setup": 19900,  "mensual": 7900,  "nombre": "Esencial"},
+        "crecimiento":       {"setup": 19900,  "mensual": 14900, "nombre": "Crecimiento"},
+        "pro":               {"setup": 19900,  "mensual": 24900, "nombre": "Pro"},
+        # Pay per Lead: ya no se enlaza desde la landing, pero las rutas siguen vivas para clientes actuales
         "basic-lead":        {"setup": 0,      "mensual": 0,     "nombre": "Basic Lead — Pay per Lead"},
         "standard-lead":     {"setup": 30000,  "mensual": 0,     "nombre": "Standard Lead — $10/reservacion"},
         "professional-lead": {"setup": 50000,  "mensual": 0,     "nombre": "Professional Lead — $14/reservacion"},
     }
-    p = precios.get(paquete, precios["basic"])
+    if paquete not in precios:
+        paquete = "esencial"                      # fallback por defecto
+    p = precios[paquete]
 
     # ── Basic Lead: setup gratuito, sin formulario de pago ──
     if paquete == "basic-lead":
@@ -1767,13 +1783,13 @@ def pagar():
         client_secret = ""
 
     plan_labels = {
-        "basic":        {"es": "Plan Inicio",      "en": "Starter Plan"},
-        "standard":     {"es": "Plan Crecimiento", "en": "Growth Plan"},
-        "professional": {"es": "Plan Pro",         "en": "Pro Plan"},
+        "esencial":    {"es": "Plan Esencial",    "en": "Esencial Plan"},
+        "crecimiento": {"es": "Plan Crecimiento", "en": "Crecimiento Plan"},
+        "pro":         {"es": "Plan Pro",         "en": "Pro Plan"},
     }
     plan_label_es = plan_labels.get(paquete, {}).get("es", p['nombre'])
     plan_label_en = plan_labels.get(paquete, {}).get("en", p['nombre'])
-    precio_label = ("Setup fee único + $" + str(p['mensual']//100) + "/mes después"
+    precio_label = (f"Setup ${p['setup']//100} + ${p['mensual']//100}/mes"
                     if p['mensual'] else "Pago único de configuración")
 
     html = f"""<!DOCTYPE html>
@@ -1950,7 +1966,7 @@ def pagar():
 
     <div class="pay-header">
         <a href="/" class="pay-logo">Drivft</a>
-        <a href="/#precios" class="pay-back">← Cambiar plan</a>
+        <a href="/landing#servicios" class="pay-back">← Cambiar plan</a>
     </div>
 
     <div class="pay-card">
@@ -2145,11 +2161,12 @@ Responde en menos de 24 horas para cerrar este cliente.
 def crear_pago():
     try:
         datos = request.json
-        paquete = datos.get("paquete", "basic")
-        precios_setup = {"basic": 50000, "standard": 90000, "professional": 200000}
+        paquete = datos.get("paquete", "esencial")
+        paquete = PLAN_ALIAS.get(paquete, paquete)   # basic→esencial, standard→crecimiento, professional→pro
+        precios_setup = {"esencial": 19900, "crecimiento": 19900, "pro": 19900}
 
         intent = stripe.PaymentIntent.create(
-            amount=precios_setup.get(paquete, 50000),
+            amount=precios_setup.get(paquete, 19900),
             currency="usd",
             automatic_payment_methods={"enabled": True},
             metadata={"paquete": paquete, "cliente": datos.get("nombre"), "email": datos.get("email")}
@@ -2162,11 +2179,16 @@ def crear_pago():
 @app.route("/pago-exitoso")
 def pago_exitoso():
     nombre = request.args.get("nombre", "Cliente")
-    paquete = request.args.get("paquete", "basic")
+    paquete = request.args.get("paquete", "esencial")
+    paquete = PLAN_ALIAS.get(paquete, paquete)   # basic→esencial, standard→crecimiento, professional→pro
     email = request.args.get("email", "")
 
-    montos = {"basic": 500, "standard": 900, "professional": 2000}
-    monto = montos.get(paquete, 500)
+    montos = {
+        "esencial": 199, "crecimiento": 199, "pro": 199,
+        # Pay per Lead (clientes actuales): montos reales de setup, sin cambio de comportamiento
+        "standard-lead": 300, "professional-lead": 500,
+    }
+    monto = montos.get(paquete, 199)
     numero_factura = datetime.now().strftime("%Y%m%d%H%M%S")
 
     if email:
@@ -2587,7 +2609,7 @@ def admin():
           </select>
         </div>
         <div class="fg"><label>Mensualidad ($)</label>
-          <input type="number" name="mensualidad" value="175" min="0"></div>
+          <input type="number" name="mensualidad" value="149" min="0"></div>
         <div class="fg"><label>Tarifa por reserva ($)</label>
           <input type="number" name="tarifa_por_reserva" value="8" min="0"></div>
         <div class="fg"><label>Reservas del mes</label>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Drivft LLC — Automatización Digital para Negocios Locales en USA</title>
-  <meta name="description" content="Sistemas de reservaciones, chatbots, y automatización para pequeños negocios locales en USA. Desde $500.">
+  <meta name="description" content="Sistemas de reservaciones, chatbots, y automatización para pequeños negocios locales en USA. Desde $79/mes.">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -470,6 +470,10 @@
     [data-en] { display:none; }
     body.en [data-es] { display:none; }
     body.en [data-en] { display:revert; }
+    /* .card-features li{display:flex} tiene más especificidad que [data-en]:
+       sin estas dos reglas se veían ES y EN a la vez en modo español */
+    .card-features li[data-en] { display:none; }
+    body.en .card-features li[data-en] { display:flex; }
 
     /* ── ANIMATIONS ── */
     .fade-up {
@@ -541,10 +545,10 @@
       <span class="rotating-word-wrap"><span class="rotating-word" id="rotating-word">automatización</span></span>
     </h1>
     <p class="hero-sub" data-es>
-      Sistemas de reservaciones, chatbots 24/7, pagos online y automatización completa — todo en uno, desde $500. Sin necesidad de saber tecnología.
+      Sistemas de reservaciones, chatbots 24/7, pagos online y automatización completa — todo en uno, desde $79/mes. Sin necesidad de saber tecnología.
     </p>
     <p class="hero-sub" data-en>
-      Booking systems, 24/7 chatbots, online payments, and full automation — all-in-one, starting at $500. No tech knowledge required.
+      Booking systems, 24/7 chatbots, online payments, and full automation — all-in-one, starting at $79/mo. No tech knowledge required.
     </p>
     <div class="hero-btns">
       <a href="#servicios" class="btn-primary" data-es>Ver paquetes →</a>
@@ -564,9 +568,9 @@
         <div class="stat-label" data-en>Support included</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num"><span>$</span>500</div>
-        <div class="stat-label" data-es>Desde (setup único)</div>
-        <div class="stat-label" data-en>Starting at (one-time setup)</div>
+        <div class="stat-num"><span>$</span>79</div>
+        <div class="stat-label" data-es>Desde (por mes)</div>
+        <div class="stat-label" data-en>Starting at (per month)</div>
       </div>
       <div class="stat-item">
         <div class="stat-num">48<span>h</span></div>
@@ -601,199 +605,156 @@
       <p class="section-label" data-en>Packages</p>
       <h2 class="section-title" data-es>Elige tu plan,<br>escala tu negocio</h2>
       <h2 class="section-title" data-en>Choose your plan,<br>scale your business</h2>
-      <p class="section-sub" data-es>Setup único + mantenimiento mensual asequible. Sin contratos anuales.</p>
-      <p class="section-sub" data-en>One-time setup + affordable monthly maintenance. No annual contracts.</p>
+      <p class="section-sub" data-es>Precio fijo mensual. Sin cobros por reservación ni contratos anuales.</p>
+      <p class="section-sub" data-en>Flat monthly price. No per-booking fees, no annual contracts.</p>
     </div>
     <div class="services-grid">
 
-      <!-- Basic -->
+      <!-- Esencial -->
       <div class="service-card fade-up">
         <div class="card-icon">🚀</div>
-        <div class="card-name">Basic</div>
-        <div class="card-price"><sup>$</sup>500</div>
-        <div class="card-billing" data-es>setup único + <strong>$175/mes</strong></div>
-        <div class="card-billing" data-en>one-time setup + <strong>$175/mo</strong></div>
+        <div class="card-name">Esencial</div>
+        <div class="card-price" data-es><sup>$</sup>79<span style="font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted)">/mes</span></div>
+        <div class="card-price" data-en><sup>$</sup>79<span style="font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted)">/mo</span></div>
+        <div class="card-billing" data-es><strong>$199</strong> setup único · sin contratos anuales</div>
+        <div class="card-billing" data-en><strong>$199</strong> one-time setup · no annual contracts</div>
         <div class="card-divider"></div>
         <ul class="card-features">
-          <li class="highlight" data-es>Sistema de reservaciones online</li>
-          <li class="highlight" data-en>Online booking system</li>
+          <li class="highlight" data-es>Asistente de reservas por WhatsApp bilingüe (ES/EN)</li>
+          <li class="highlight" data-en>Bilingual WhatsApp booking assistant (ES/EN)</li>
           <li data-es>Panel de control del dueño</li>
           <li data-en>Owner dashboard</li>
           <li data-es>Confirmaciones por email automáticas</li>
           <li data-en>Automatic email confirmations</li>
-          <li data-es>Chatbot IA bilingüe (ES/EN)</li>
-          <li data-en>Bilingual AI chatbot (ES/EN)</li>
-          <li data-es>Pagos online con Stripe</li>
-          <li data-en>Online payments via Stripe</li>
-          <li data-es>Soporte por email</li>
-          <li data-en>Email support</li>
+          <li data-es>Reporte mensual</li>
+          <li data-en>Monthly report</li>
+          <li data-es>Hasta 150 reservaciones al mes</li>
+          <li data-en>Up to 150 bookings/month</li>
         </ul>
-        <a href="/pagar?paquete=basic" class="card-cta card-cta-outline" data-es>Empezar ahora →</a>
-        <a href="/pagar?paquete=basic" class="card-cta card-cta-outline" data-en>Get started →</a>
+        <a href="/pagar?paquete=esencial" class="card-cta card-cta-outline" data-es>Empezar ahora →</a>
+        <a href="/pagar?paquete=esencial" class="card-cta card-cta-outline" data-en>Get started →</a>
       </div>
 
-      <!-- Standard -->
+      <!-- Crecimiento -->
       <div class="service-card featured fade-up">
         <div class="featured-badge" data-es>⭐ MÁS POPULAR</div>
         <div class="featured-badge" data-en>⭐ MOST POPULAR</div>
         <div class="card-icon">💎</div>
-        <div class="card-name">Standard</div>
-        <div class="card-price"><sup>$</sup>900</div>
-        <div class="card-billing" data-es>setup único + <strong>$275/mes</strong></div>
-        <div class="card-billing" data-en>one-time setup + <strong>$275/mo</strong></div>
+        <div class="card-name">Crecimiento</div>
+        <div class="card-price" data-es><sup>$</sup>149<span style="font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted)">/mes</span></div>
+        <div class="card-price" data-en><sup>$</sup>149<span style="font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted)">/mo</span></div>
+        <div class="card-billing" data-es><strong>$199</strong> setup único · sin contratos anuales</div>
+        <div class="card-billing" data-en><strong>$199</strong> one-time setup · no annual contracts</div>
         <div class="card-divider"></div>
         <ul class="card-features">
-          <li class="highlight" data-es>Todo lo del plan Basic</li>
-          <li class="highlight" data-en>Everything in Basic</li>
-          <li class="highlight" data-es>Notificaciones por WhatsApp</li>
-          <li class="highlight" data-en>WhatsApp notifications</li>
-          <li data-es>Recordatorios por SMS <span class="badge-cs">Coming Soon</span></li>
-          <li data-en>SMS reminders <span class="badge-cs">Coming Soon</span></li>
-          <li data-es>Reportes mensuales automáticos <span class="badge-cs">Coming Soon</span></li>
-          <li data-en>Automated monthly reports <span class="badge-cs">Coming Soon</span></li>
-          <li data-es>Chatbot bilingüe avanzado</li>
-          <li data-en>Advanced bilingual chatbot</li>
-          <li data-es>Facturación electrónica PDF</li>
-          <li data-en>PDF electronic invoicing</li>
-          <li data-es>Soporte prioritario 48h</li>
-          <li data-en>Priority 48h support</li>
+          <li class="highlight" data-es>Todo lo del plan Esencial</li>
+          <li class="highlight" data-en>Everything in Esencial</li>
+          <li class="highlight" data-es>Reservas y recordatorios por SMS (500 textos/mes)</li>
+          <li class="highlight" data-en>SMS booking and reminders (500 texts/month)</li>
+          <li data-es>Pagos online y depósitos con Stripe</li>
+          <li data-en>Online payments and deposits with Stripe</li>
+          <li data-es>Facturas en PDF</li>
+          <li data-en>PDF invoices</li>
+          <li data-es>Hasta 400 reservaciones al mes</li>
+          <li data-en>Up to 400 bookings/month</li>
         </ul>
-        <a href="/pagar?paquete=standard" class="card-cta card-cta-solid" data-es>Empezar ahora →</a>
-        <a href="/pagar?paquete=standard" class="card-cta card-cta-solid" data-en>Get started →</a>
+        <a href="/pagar?paquete=crecimiento" class="card-cta card-cta-solid" data-es>Empezar ahora →</a>
+        <a href="/pagar?paquete=crecimiento" class="card-cta card-cta-solid" data-en>Get started →</a>
       </div>
 
-      <!-- Professional -->
+      <!-- Pro -->
       <div class="service-card fade-up">
         <div class="card-icon">🏆</div>
-        <div class="card-name">Professional</div>
-        <div class="card-price"><sup>$</sup>2,000</div>
-        <div class="card-billing" data-es>setup único + <strong>$350/mes</strong></div>
-        <div class="card-billing" data-en>one-time setup + <strong>$350/mo</strong></div>
+        <div class="card-name">Pro</div>
+        <div class="card-price" data-es><sup>$</sup>249<span style="font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted)">/mes</span></div>
+        <div class="card-price" data-en><sup>$</sup>249<span style="font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted)">/mo</span></div>
+        <div class="card-billing" data-es><strong>$199</strong> setup único · sin contratos anuales</div>
+        <div class="card-billing" data-en><strong>$199</strong> one-time setup · no annual contracts</div>
         <div class="card-divider"></div>
         <ul class="card-features">
-          <li class="highlight" data-es>Todo lo del plan Standard</li>
-          <li class="highlight" data-en>Everything in Standard</li>
-          <li class="highlight" data-es>Sitio web profesional completo</li>
-          <li class="highlight" data-en>Full professional website</li>
-          <li data-es>Dominio propio incluido</li>
-          <li data-en>Custom domain included</li>
-          <li data-es>Gestión de Google Reviews <span class="badge-cs">Coming Soon</span></li>
-          <li data-en>Google Reviews management <span class="badge-cs">Coming Soon</span></li>
-          <li data-es>Integración con Google Calendar <span class="badge-cs">Coming Soon</span></li>
-          <li data-en>Google Calendar integration <span class="badge-cs">Coming Soon</span></li>
-          <li data-es>Analytics y dashboard avanzado <span class="badge-cs">Coming Soon</span></li>
-          <li data-en>Analytics & advanced dashboard <span class="badge-cs">Coming Soon</span></li>
-          <li data-es>Soporte dedicado 24/7</li>
-          <li data-en>Dedicated 24/7 support</li>
+          <li class="highlight" data-es>Todo lo del plan Crecimiento</li>
+          <li class="highlight" data-en>Everything in Crecimiento</li>
+          <li class="highlight" data-es>1,500 textos al mes</li>
+          <li class="highlight" data-en>1,500 texts/month</li>
+          <li data-es>Múltiples calendarios de personal <span class="badge-cs">Coming Soon</span></li>
+          <li data-en>Multiple staff calendars <span class="badge-cs">Coming Soon</span></li>
+          <li data-es>Soporte prioritario</li>
+          <li data-en>Priority support</li>
+          <li data-es>Llamada de revisión cada 3 meses</li>
+          <li data-en>Review call every 3 months</li>
         </ul>
-        <a href="/pagar?paquete=professional" class="card-cta card-cta-outline" data-es>Empezar ahora →</a>
-        <a href="/pagar?paquete=professional" class="card-cta card-cta-outline" data-en>Get started →</a>
+        <a href="/pagar?paquete=pro" class="card-cta card-cta-outline" data-es>Empezar ahora →</a>
+        <a href="/pagar?paquete=pro" class="card-cta card-cta-outline" data-en>Get started →</a>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- PAY PER LEAD -->
+<!-- ADD-ONS / EXTRAS -->
 <section id="lead">
   <div style="max-width:1080px;margin:0 auto;padding:80px 24px">
 
     <div class="lead-header">
-      <span class="lead-label" data-es>💰 Sin riesgo — Solo pagas por resultados</span>
-      <span class="lead-label" data-en>💰 Zero risk — Pay only for results</span>
-      <h2 class="section-title fade-up" data-es>Pay per Lead —<br>Solo pagas cuando funciona</h2>
-      <h2 class="section-title fade-up" data-en>Pay per Lead —<br>You only pay when it works</h2>
-      <p class="section-sub" data-es>Sin mensualidades fijas. Pagas una pequeña tarifa por cada reservación real que tu sistema genera. Perfecto para negocios que recién empiezan.</p>
-      <p class="section-sub" data-en>No fixed monthly fees. You pay a small fee per real booking your system generates. Perfect for businesses just getting started.</p>
+      <span class="lead-label" data-es>➕ Extras opcionales</span>
+      <span class="lead-label" data-en>➕ Optional extras</span>
+      <h2 class="section-title fade-up" data-es>Add-ons —<br>Agrega solo lo que necesitas</h2>
+      <h2 class="section-title fade-up" data-en>Add-ons —<br>Add only what you need</h2>
+      <p class="section-sub" data-es>Suma extras a cualquier plan cuando tu negocio los necesite. Sin contratos anuales.</p>
+      <p class="section-sub" data-en>Add extras to any plan whenever your business needs them. No annual contracts.</p>
     </div>
 
-    <div class="lead-grid">
+    <div class="lead-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
 
-      <!-- Basic Lead -->
+      <!-- +500 textos -->
       <div class="lead-card fade-up">
-        <div class="card-icon">🌱</div>
-        <div class="card-name">Basic Lead</div>
-        <div class="card-price lead-price-free">$0</div>
-        <div class="card-billing" data-es>setup + <strong>$7 por reservación</strong></div>
-        <div class="card-billing" data-en>setup + <strong>$7 per booking</strong></div>
-        <div class="card-divider"></div>
-        <ul class="card-features">
-          <li class="highlight" data-es>Sin costo inicial — empieza hoy</li>
-          <li class="highlight" data-en>No upfront cost — start today</li>
-          <li data-es>Sistema de reservaciones online</li>
-          <li data-en>Online booking system</li>
-          <li data-es>Panel de control del dueño</li>
-          <li data-en>Owner dashboard</li>
-          <li data-es>Confirmaciones por email</li>
-          <li data-en>Email confirmations</li>
-          <li data-es>Chatbot básico incluido</li>
-          <li data-en>Basic chatbot included</li>
-          <li data-es>Sin contrato mensual</li>
-          <li data-en>No monthly contract</li>
-        </ul>
-        <a href="/pagar?paquete=basic-lead" class="card-cta-lead-outline" data-es>Empezar gratis →</a>
-        <a href="/pagar?paquete=basic-lead" class="card-cta-lead-outline" data-en>Start free →</a>
+        <div class="card-icon">💬</div>
+        <div class="card-name" data-es>+500 textos</div>
+        <div class="card-name" data-en>+500 texts</div>
+        <div class="card-price" data-es><sup>$</sup>25<span style="font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted)">/mes</span></div>
+        <div class="card-price" data-en><sup>$</sup>25<span style="font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted)">/mo</span></div>
+        <div class="card-billing" data-es>se suma a tu plan mensual</div>
+        <div class="card-billing" data-en>added to your monthly plan</div>
       </div>
 
-      <!-- Standard Lead -->
-      <div class="lead-card featured fade-up">
-        <div class="lead-badge" data-es>⭐ MÁS POPULAR</div>
-        <div class="lead-badge" data-en>⭐ MOST POPULAR</div>
-        <div class="card-icon">📈</div>
-        <div class="card-name">Standard Lead</div>
-        <div class="card-price"><sup>$</sup>300</div>
-        <div class="card-billing" data-es>setup único + <strong>$10 por reservación</strong></div>
-        <div class="card-billing" data-en>one-time setup + <strong>$10 per booking</strong></div>
-        <div class="card-divider"></div>
-        <ul class="card-features">
-          <li class="highlight" data-es>Todo lo del Basic Lead</li>
-          <li class="highlight" data-en>Everything in Basic Lead</li>
-          <li class="highlight" data-es>Notificaciones por WhatsApp</li>
-          <li class="highlight" data-en>WhatsApp notifications</li>
-          <li data-es>Chatbot IA bilingüe (ES/EN)</li>
-          <li data-en>Bilingual AI chatbot (ES/EN)</li>
-          <li data-es>Recordatorios automáticos al cliente</li>
-          <li data-en>Automatic client reminders</li>
-          <li data-es>Reportes de reservaciones</li>
-          <li data-en>Booking reports</li>
-          <li data-es>Soporte prioritario</li>
-          <li data-en>Priority support</li>
-        </ul>
-        <a href="/pagar?paquete=standard-lead" class="card-cta-lead-solid" data-es>Empezar ahora →</a>
-        <a href="/pagar?paquete=standard-lead" class="card-cta-lead-solid" data-en>Get started →</a>
+      <!-- +1,500 textos -->
+      <div class="lead-card fade-up">
+        <div class="card-icon">📲</div>
+        <div class="card-name" data-es>+1,500 textos</div>
+        <div class="card-name" data-en>+1,500 texts</div>
+        <div class="card-price" data-es><sup>$</sup>59<span style="font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted)">/mes</span></div>
+        <div class="card-price" data-en><sup>$</sup>59<span style="font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted)">/mo</span></div>
+        <div class="card-billing" data-es>se suma a tu plan mensual</div>
+        <div class="card-billing" data-en>added to your monthly plan</div>
       </div>
 
-      <!-- Professional Lead -->
+      <!-- Landing page -->
       <div class="lead-card fade-up">
-        <div class="card-icon">🏅</div>
-        <div class="card-name">Professional Lead</div>
-        <div class="card-price"><sup>$</sup>500</div>
-        <div class="card-billing" data-es>setup único + <strong>$14 por reservación</strong></div>
-        <div class="card-billing" data-en>one-time setup + <strong>$14 per booking</strong></div>
-        <div class="card-divider"></div>
-        <ul class="card-features">
-          <li class="highlight" data-es>Todo lo del Standard Lead</li>
-          <li class="highlight" data-en>Everything in Standard Lead</li>
-          <li class="highlight" data-es>Sitio web profesional incluido</li>
-          <li class="highlight" data-en>Professional website included</li>
-          <li data-es>Dominio propio incluido</li>
-          <li data-en>Custom domain included</li>
-          <li data-es>Pagos online con Stripe</li>
-          <li data-en>Online payments via Stripe</li>
-          <li data-es>Analytics y dashboard avanzado</li>
-          <li data-en>Analytics & advanced dashboard</li>
-          <li data-es>Account manager dedicado</li>
-          <li data-en>Dedicated account manager</li>
-        </ul>
-        <a href="/pagar?paquete=professional-lead" class="card-cta-lead-outline" data-es>Empezar ahora →</a>
-        <a href="/pagar?paquete=professional-lead" class="card-cta-lead-outline" data-en>Get started →</a>
+        <div class="card-icon">🌐</div>
+        <div class="card-name" data-es>Landing page con botón de reservas</div>
+        <div class="card-name" data-en>Landing page with booking button</div>
+        <div class="card-price" data-es><sup>$</sup>299</div>
+        <div class="card-price" data-en><sup>$</sup>299</div>
+        <div class="card-billing" data-es>pago único + <strong>$19/mes</strong></div>
+        <div class="card-billing" data-en>one-time + <strong>$19/mo</strong></div>
+      </div>
+
+      <!-- Sucursal / número extra -->
+      <div class="lead-card fade-up">
+        <div class="card-icon">📍</div>
+        <div class="card-name" data-es>Sucursal o número extra</div>
+        <div class="card-name" data-en>Extra location or phone number</div>
+        <div class="card-price" data-es><sup>$</sup>39<span style="font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted)">/mes</span></div>
+        <div class="card-price" data-en><sup>$</sup>39<span style="font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted)">/mo</span></div>
+        <div class="card-billing" data-es>se suma a tu plan mensual</div>
+        <div class="card-billing" data-en>added to your monthly plan</div>
       </div>
 
     </div>
 
     <p class="lead-note">
-      <span data-es>💡 <strong>¿Cómo funciona?</strong> Te configuramos el sistema completo. Solo se cobra <strong>$7–$14</strong> por cada reservación que se complete — nunca por visitas o mensajes, solo por resultados reales.</span>
-      <span data-en>💡 <strong>How does it work?</strong> We set up your complete system. You're only charged <strong>$7–$14</strong> per completed booking — never for visits or messages, only for real results.</span>
+      <span data-es>💡 <strong>¿Cómo se agregan?</strong> Los extras se suman a cualquier plan en cualquier momento. Escríbenos a <strong>contact@getdrivftllc.com</strong> y los activamos.</span>
+      <span data-en>💡 <strong>How do I add them?</strong> Add-ons can be added to any plan at any time. Email us at <strong>contact@getdrivftllc.com</strong> and we'll activate them.</span>
     </p>
 
   </div>
@@ -993,9 +954,9 @@
       <h4 data-es>Paquetes</h4>
       <h4 data-en>Packages</h4>
       <ul>
-        <li><a href="/pagar?paquete=basic">Basic — $500</a></li>
-        <li><a href="/pagar?paquete=standard">Standard — $900</a></li>
-        <li><a href="/pagar?paquete=professional">Professional — $2,000</a></li>
+        <li><a href="/pagar?paquete=esencial">Esencial — $79/mes</a></li>
+        <li><a href="/pagar?paquete=crecimiento">Crecimiento — $149/mes</a></li>
+        <li><a href="/pagar?paquete=pro">Pro — $249/mes</a></li>
       </ul>
     </div>
     <div class="footer-col">
